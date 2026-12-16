@@ -1,0 +1,48 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# cocotb and simulator artifacts
+.sim_build/
+sim_build/
+results.xml
+*.result.xml
+*.vcd
+*.fst
+*.ghw
+*.vvp
+dump.vcd
+transcript
+
+# FPGA tool artifacts and local projects
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+*.xpr
+*.jou
+*.log
+*.str
+
+# Additional local build and editor artifacts
+obj_dir*/
+obj_*/
+test_obj/
+*.elf
+*.bin
+*.hex
+*.class
+hs_err_pid*
+*.swp
+*.swo
+*~

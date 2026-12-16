@@ -1,0 +1,4 @@
+# RTL file list generated from rtl/; run make edam to refresh.
+name: riscv_rv32i_cpu
+toplevel: top
+files: []
