@@ -1,4 +1,12 @@
 # RTL file list generated from rtl/; run make edam to refresh.
 name: riscv_rv32i_cpu
 toplevel: top
-files: []
+files:
+- name: rtl/pkg/rv32_pkg.sv
+  file_type: systemVerilogSource
+- name: rtl/alu.sv
+  file_type: systemVerilogSource
+- name: rtl/reg_file.sv
+  file_type: systemVerilogSource
+- name: rtl/top.sv
+  file_type: systemVerilogSource

@@ -1,6 +1,6 @@
 # RISC-V RV32I CPU
 
-A 5-stage pipelined RISC-V (`RV32I + Zicsr + Zifencei`) processor in SystemVerilog.
+A WIP 5-stage pipelined RISC-V (`RV32I + Zicsr + Zifencei`) processor in SystemVerilog.
 
 ## Getting Started
 
