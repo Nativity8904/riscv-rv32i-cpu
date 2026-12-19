@@ -15,7 +15,7 @@ logic [rv32_pkg::INST_WIDTH - 1:0] mem [0:rv32_pkg::MEM_DEPTH - 1]; //! Instruct
 // end
 
 // SINGLE-CYCLE
-assign o_inst <= mem[i_addr];
+assign o_inst = mem[i_addr];
 
 endmodule
 
