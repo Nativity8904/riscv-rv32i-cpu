@@ -3,6 +3,7 @@ import random
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, Timer
+from shared.constants import DATA_MASK, REG_COUNT
 
 from tools.sim_runner import SimulationSuite, run_simulation
 
@@ -44,8 +45,8 @@ async def check_reg_file_reset(dut) -> None:
     await _reset_dut(dut)
 
     # Puts random non-zero data in regs and tests.
-    for addr in range(1, 32):
-        await _write_reg(dut, addr, random.randint(1, 0xFFFF_FFFF))
+    for addr in range(1, REG_COUNT):
+        await _write_reg(dut, addr, random.randint(1, DATA_MASK))
 
         rs1, rs2 = await _read_regs(dut, addr, addr)
 
@@ -55,7 +56,7 @@ async def check_reg_file_reset(dut) -> None:
     await _reset_dut(dut)
 
     # Test if reset is all zero.
-    for addr in range(32):
+    for addr in range(REG_COUNT):
         rs1, rs2 = await _read_regs(dut, addr, addr)
 
         assert rs1 == 0x0
@@ -68,13 +69,13 @@ async def check_reg_file_read_write(dut) -> None:
     Clock(dut.i_clk, 10, unit="ns").start()
     await _reset_dut(dut)
 
-    test_data = [0] + [random.randint(1, 0xFFFF_FFFF) for _ in range(1, 32)]
+    test_data = [0] + [random.randint(1, DATA_MASK) for _ in range(1, REG_COUNT)]
 
-    for addr in range(1, 32):
+    for addr in range(1, REG_COUNT):
         await _write_reg(dut, addr, test_data[addr])
 
-    for addr in range(1, 32):
-        next_addr = (addr + 1) % 32
+    for addr in range(1, REG_COUNT):
+        next_addr = (addr + 1) % REG_COUNT
 
         rs1, rs2 = await _read_regs(dut, addr, next_addr)
 
@@ -89,7 +90,7 @@ async def check_reg_file_i_write_en_is_0(dut) -> None:
     await _reset_dut(dut)
 
     test_val = random.randint(1, 0x0000_FFFF)
-    test_addr = random.randint(1, 31)
+    test_addr = random.randint(1, REG_COUNT - 1)
 
     await _write_reg(dut, test_addr, test_val)
 
@@ -100,7 +101,7 @@ async def check_reg_file_i_write_en_is_0(dut) -> None:
     # _write_reg except i_write_en.value = 0
     dut.i_write_en.value = 0
     dut.i_rd_addr.value = test_addr
-    dut.i_rd.value = random.randint(0x0000_FFFF, 0xFFFF_FFFF)
+    dut.i_rd.value = random.randint(0x0000_FFFF, DATA_MASK)
     await RisingEdge(dut.i_clk)
     dut.i_write_en.value = 0
 
@@ -119,7 +120,7 @@ async def check_reg_file_write_x0(dut) -> None:
     assert rs1 == 0x0
     assert rs2 == 0x0
 
-    await _write_reg(dut, 0x0, random.randint(1, 0xFFFF_FFFF))
+    await _write_reg(dut, 0x0, random.randint(1, DATA_MASK))
 
     rs1, rs2 = await _read_regs(dut, 0x0, 0x0)
     assert rs1 == 0x0
@@ -132,9 +133,9 @@ async def check_reg_file_write_reg_with_0(dut) -> None:
     Clock(dut.i_clk, 10, unit="ns").start()
     await _reset_dut(dut)
 
-    test_addr = random.randint(1, 31)
+    test_addr = random.randint(1, REG_COUNT - 1)
 
-    await _write_reg(dut, test_addr, random.randint(1, 0xFFFF_FFFF))
+    await _write_reg(dut, test_addr, random.randint(1, DATA_MASK))
     rs1, rs2 = await _read_regs(dut, test_addr, test_addr)
     assert rs1 != 0x0
     assert rs2 != 0x0
