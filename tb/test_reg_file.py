@@ -11,11 +11,11 @@ from tools.sim_runner import SimulationSuite, run_simulation
 async def _reset_dut(dut, cycles: int = 2) -> None:
     dut.i_rst.value = 1
 
-    dut.i_write_en.value = 0
-    dut.i_rd.value = 0
-    dut.i_rd_addr.value = 0
-    dut.i_rs1_addr.value = 0
-    dut.i_rs2_addr.value = 0
+    dut.i_w_enable.value = 0
+    dut.i_w_data.value = 0
+    dut.i_w_addr.value = 0
+    dut.i_r_s1_addr.value = 0
+    dut.i_r_s2_addr.value = 0
 
     for _ in range(cycles):
         await RisingEdge(dut.i_clk)
@@ -23,19 +23,19 @@ async def _reset_dut(dut, cycles: int = 2) -> None:
     await RisingEdge(dut.i_clk)
 
 
-async def _write_reg(dut, i_addr: int, i_data: int) -> None:
-    dut.i_write_en.value = 1
-    dut.i_rd_addr.value = i_addr
-    dut.i_rd.value = i_data
+async def _write_reg(dut, i_w_addr: int, i_w_data: int) -> None:
+    dut.i_w_enable.value = 1
+    dut.i_w_addr.value = i_w_addr
+    dut.i_w_data.value = i_w_data
     await RisingEdge(dut.i_clk)
-    dut.i_write_en.value = 0
+    dut.i_w_enable.value = 0
 
 
-async def _read_regs(dut, i_rs1_addr: int, i_rs2_addr: int) -> tuple[int, int]:
-    dut.i_rs1_addr.value = i_rs1_addr
-    dut.i_rs2_addr.value = i_rs2_addr
+async def _read_regs(dut, i_r_s1_addr: int, i_r_s2_addr: int) -> tuple[int, int]:
+    dut.i_r_s1_addr.value = i_r_s1_addr
+    dut.i_r_s2_addr.value = i_r_s2_addr
     await Timer(1, unit="ns")
-    return int(dut.o_rs1.value), int(dut.o_rs2.value)
+    return int(dut.o_r_s1_data.value), int(dut.o_r_s2_data.value)
 
 
 @cocotb.test()
@@ -84,8 +84,8 @@ async def check_reg_file_read_write(dut) -> None:
 
 
 @cocotb.test()
-async def check_reg_file_i_write_en_is_0(dut) -> None:
-    """Test when i_write_en = 0, should not write."""
+async def check_reg_file_i_w_enable_is_0(dut) -> None:
+    """Test when i_w_enable = 0, should not write."""
     Clock(dut.i_clk, 10, unit="ns").start()
     await _reset_dut(dut)
 
@@ -98,12 +98,12 @@ async def check_reg_file_i_write_en_is_0(dut) -> None:
     assert rs1 == test_val
     assert rs2 == test_val
 
-    # _write_reg except i_write_en.value = 0
-    dut.i_write_en.value = 0
-    dut.i_rd_addr.value = test_addr
-    dut.i_rd.value = random.randint(0x0000_FFFF, DATA_MASK)
+    # _write_reg except i_w_enable.value = 0
+    dut.i_w_enable.value = 0
+    dut.i_w_addr.value = test_addr
+    dut.i_w_data.value = random.randint(0x0000_FFFF, DATA_MASK)
     await RisingEdge(dut.i_clk)
-    dut.i_write_en.value = 0
+    dut.i_w_enable.value = 0
 
     rs1, rs2 = await _read_regs(dut, test_addr, test_addr)
     assert rs1 == test_val
