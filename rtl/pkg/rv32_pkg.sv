@@ -4,6 +4,7 @@ package rv32_pkg;
     // REMOVE LATER
     /* verilator lint_off UNUSEDPARAM */
     localparam int MEM_DEPTH  = 256;  //! Size of the memory word array.
+    localparam int REG_COUNT  = 32;
     localparam int DATA_WIDTH = 32;
     localparam int INST_WIDTH = 32;
     /* verilator lint_on UNUSEDPARAM */
