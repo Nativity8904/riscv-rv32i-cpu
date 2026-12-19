@@ -17,47 +17,47 @@ async def _alu_calculate(dut, i_op_alu: Opcode_ALU, i_a: int, i_b: int) -> int:
     return int(dut.o_c.value)
 
 
-async def _check_all_ops(dut, test_a: int, test_b: int) -> None:
+async def _check_all_ops(dut, i_a: int, i_b: int) -> None:
     # ADD
-    o_c = await _alu_calculate(dut, Opcode_ALU.ADD, test_a, test_b)
-    assert o_c == (test_a + test_b) & DATA_MASK
+    o_c = await _alu_calculate(dut, Opcode_ALU.ADD, i_a, i_b)
+    assert o_c == (i_a + i_b) & DATA_MASK
 
     # SUB
-    o_c = await _alu_calculate(dut, Opcode_ALU.SUB, test_a, test_b)
-    assert o_c == (test_a - test_b) & DATA_MASK
+    o_c = await _alu_calculate(dut, Opcode_ALU.SUB, i_a, i_b)
+    assert o_c == (i_a - i_b) & DATA_MASK
 
     # AND
-    o_c = await _alu_calculate(dut, Opcode_ALU.AND, test_a, test_b)
-    assert o_c == test_a & test_b
+    o_c = await _alu_calculate(dut, Opcode_ALU.AND, i_a, i_b)
+    assert o_c == i_a & i_b
 
     # OR
-    o_c = await _alu_calculate(dut, Opcode_ALU.OR, test_a, test_b)
-    assert o_c == test_a | test_b
+    o_c = await _alu_calculate(dut, Opcode_ALU.OR, i_a, i_b)
+    assert o_c == i_a | i_b
 
     # XOR
-    o_c = await _alu_calculate(dut, Opcode_ALU.XOR, test_a, test_b)
-    assert o_c == test_a ^ test_b
+    o_c = await _alu_calculate(dut, Opcode_ALU.XOR, i_a, i_b)
+    assert o_c == i_a ^ i_b
 
     # SLT
-    o_c = await _alu_calculate(dut, Opcode_ALU.SLT, test_a, test_b)
-    assert o_c == int(to_signed(test_a) < to_signed(test_b))
+    o_c = await _alu_calculate(dut, Opcode_ALU.SLT, i_a, i_b)
+    assert o_c == int(to_signed(i_a) < to_signed(i_b))
 
     # SLTU
-    o_c = await _alu_calculate(dut, Opcode_ALU.SLTU, test_a, test_b)
-    assert o_c == int(test_a < test_b)
+    o_c = await _alu_calculate(dut, Opcode_ALU.SLTU, i_a, i_b)
+    assert o_c == int(i_a < i_b)
 
-    shamt = test_b & (DATA_WIDTH - 1)
+    shamt = i_b & (DATA_WIDTH - 1)
     # SLL
-    o_c = await _alu_calculate(dut, Opcode_ALU.SLL, test_a, test_b)
-    assert o_c == (test_a << shamt) & DATA_MASK
+    o_c = await _alu_calculate(dut, Opcode_ALU.SLL, i_a, i_b)
+    assert o_c == (i_a << shamt) & DATA_MASK
 
     # SRL
-    o_c = await _alu_calculate(dut, Opcode_ALU.SRL, test_a, test_b)
-    assert o_c == (test_a >> shamt)
+    o_c = await _alu_calculate(dut, Opcode_ALU.SRL, i_a, i_b)
+    assert o_c == (i_a >> shamt)
 
     # SRA
-    o_c = await _alu_calculate(dut, Opcode_ALU.SRA, test_a, test_b)
-    assert o_c == (to_signed(test_a) >> shamt) & DATA_MASK
+    o_c = await _alu_calculate(dut, Opcode_ALU.SRA, i_a, i_b)
+    assert o_c == (to_signed(i_a) >> shamt) & DATA_MASK
 
 
 @cocotb.test()

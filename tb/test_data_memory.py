@@ -8,18 +8,18 @@ from shared.constants import DATA_MASK, MEM_DEPTH
 from tools.sim_runner import SimulationSuite, run_simulation
 
 
-async def _write_mem(dut, i_addr: int, i_data: int) -> None:
-    dut.i_write_en.value = 1
+async def _write_mem(dut, i_addr: int, i_w_data: int) -> None:
+    dut.i_w_enable.value = 1
     dut.i_addr.value = i_addr
-    dut.i_data.value = i_data
+    dut.i_w_data.value = i_w_data
     await RisingEdge(dut.i_clk)
-    dut.i_write_en.value = 0
+    dut.i_w_enable.value = 0
 
 
 async def _read_mem(dut, i_addr: int) -> int:
     dut.i_addr.value = i_addr
     await Timer(1, unit="ns")
-    return int(dut.o_data.value)
+    return int(dut.o_r_data.value)
 
 
 @cocotb.test()
@@ -33,14 +33,14 @@ async def check_data_memory_read_write(dut) -> None:
         await _write_mem(dut, addr, test_mem[addr])
 
     for addr in range(0, MEM_DEPTH):
-        rs1 = await _read_mem(dut, addr)
+        data = await _read_mem(dut, addr)
 
-        assert rs1 == test_mem[addr]
+        assert data == test_mem[addr]
 
 
 @cocotb.test()
-async def check_data_memory_i_write_en_is_0(dut) -> None:
-    """Test when i_write_en = 0, should not write."""
+async def check_data_memory_i_w_enable_is_0(dut) -> None:
+    """Test when i_w_enable = 0, should not write."""
     Clock(dut.i_clk, 10, unit="ns").start()
 
     test_addr = random.randint(0, MEM_DEPTH - 1)
@@ -51,12 +51,12 @@ async def check_data_memory_i_write_en_is_0(dut) -> None:
     data = await _read_mem(dut, test_addr)
     assert data == test_data
 
-    # _write_mem except i_write_en.value = 0
-    dut.i_write_en.value = 0
+    # _write_mem except i_w_enable.value = 0
+    dut.i_w_enable.value = 0
     dut.i_addr.value = test_addr
-    dut.i_data.value = 0  # test_data != 0
+    dut.i_w_data.value = 0  # test_data != 0
     await RisingEdge(dut.i_clk)
-    dut.i_write_en.value = 0
+    dut.i_w_enable.value = 0
 
     data = await _read_mem(dut, test_addr)
     assert data == test_data
