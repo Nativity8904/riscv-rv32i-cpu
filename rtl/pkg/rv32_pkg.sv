@@ -34,4 +34,13 @@ package rv32_pkg;
         SRA  = 6'b101011
     } op_alu_t;
 
+    typedef enum logic [2:0] {
+        BEQ  = 3'b000,  // Branch Equal
+        BNE  = 3'b001,  // Branch Not Equal
+        BLT  = 3'b100,  // Branch Less Than
+        BGE  = 3'b101,  // Branch Greater Than Or Equal
+        BLTU = 3'b110,  // Branch Less Than Unsigned
+        BGEU = 3'b111   // Branch Greater Than Or Equal Unsigned
+    } op_branch_t;
+
 endpackage

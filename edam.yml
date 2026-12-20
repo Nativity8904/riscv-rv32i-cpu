@@ -6,6 +6,8 @@ files:
   file_type: systemVerilogSource
 - name: rtl/alu.sv
   file_type: systemVerilogSource
+- name: rtl/branch_unit.sv
+  file_type: systemVerilogSource
 - name: rtl/data_memory.sv
   file_type: systemVerilogSource
 - name: rtl/instruction_memory.sv

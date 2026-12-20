@@ -23,3 +23,12 @@ class Opcode_ALU(IntEnum):
     SLL = 0b100111
     SRL = 0b101001
     SRA = 0b101011
+
+
+class Opcode_Branch(IntEnum):
+    BEQ = 0b000
+    BNE = 0b001
+    BLT = 0b100
+    BGE = 0b101
+    BLTU = 0b110
+    BGEU = 0b111
