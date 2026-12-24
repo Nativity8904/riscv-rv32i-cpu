@@ -8,10 +8,10 @@ from shared.constants import DATA_MASK, MEM_DEPTH
 from tools.sim_runner import SimulationSuite, run_simulation
 
 
-async def _write_mem(dut, i_w_addr: int, i_w_data: int) -> None:
+async def _write_mem(dut, i_w_addr: int, i_w_instr: int) -> None:
     dut.i_w_enable.value = 1
     dut.i_w_addr.value = i_w_addr
-    dut.i_w_data.value = i_w_data
+    dut.i_w_instr.value = i_w_instr
     await RisingEdge(dut.i_clk)
     dut.i_w_enable.value = 0
 
@@ -19,7 +19,7 @@ async def _write_mem(dut, i_w_addr: int, i_w_data: int) -> None:
 async def _read_mem(dut, i_r_addr: int) -> int:
     dut.i_r_addr.value = i_r_addr
     await Timer(1, unit="ns")
-    return int(dut.o_r_data.value)
+    return int(dut.o_r_instr.value)
 
 
 @cocotb.test()
@@ -54,7 +54,7 @@ async def check_instr_mem_i_w_enable_is_0(dut) -> None:
     # _write_mem except i_w_enable.value = 0
     dut.i_w_enable.value = 0
     dut.i_w_addr.value = test_addr
-    dut.i_w_data.value = 0  # test_data != 0
+    dut.i_w_instr.value = 0  # test_data != 0
     await RisingEdge(dut.i_clk)
     dut.i_w_enable.value = 0
 
