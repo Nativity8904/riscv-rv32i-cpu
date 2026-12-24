@@ -6,7 +6,7 @@ from tools.sim_runner import SimulationSuite, run_simulation
 
 @cocotb.test()
 async def check_imm_gen_formats(dut):
-    test_insts = (
+    test_instrs = (
         (0x81234537, 0x81234000),  # LUI
         (0x81234517, 0x81234000),  # AUIPC
         (0xFFD00093, 0xFFFFFFFD),  # ADDI -3
@@ -20,8 +20,8 @@ async def check_imm_gen_formats(dut):
         (0xFE000033, 0),  # Register opcode
         (0xFFFFFFFF, 0),  # Unknown opcode
     )
-    for inst, expected in test_insts:
-        dut.i_inst.value = inst
+    for instr, expected in test_instrs:
+        dut.i_instr.value = instr
         await Timer(1, unit="ns")
         assert int(dut.o_imm.value) == expected
 
