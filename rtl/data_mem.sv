@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 `default_nettype none
 
-module data_memory #(
+module data_mem #(
     parameter int DATA_WIDTH = rv32_pkg::DATA_WIDTH,
     parameter int MEM_DEPTH  = rv32_pkg::MEM_DEPTH
 ) (

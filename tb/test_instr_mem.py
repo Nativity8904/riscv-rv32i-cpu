@@ -23,7 +23,7 @@ async def _read_mem(dut, i_r_addr: int) -> int:
 
 
 @cocotb.test()
-async def check_instruction_memory_read_write(dut) -> None:
+async def check_instr_mem_read_write(dut) -> None:
     """Test read/write behavior."""
     Clock(dut.i_clk, 10, unit="ns").start()
 
@@ -39,7 +39,7 @@ async def check_instruction_memory_read_write(dut) -> None:
 
 
 @cocotb.test()
-async def check_instruction_memory_i_w_enable_is_0(dut) -> None:
+async def check_instr_mem_i_w_enable_is_0(dut) -> None:
     """Test when i_w_enable = 0, should not write."""
     Clock(dut.i_clk, 10, unit="ns").start()
 
@@ -62,12 +62,12 @@ async def check_instruction_memory_i_w_enable_is_0(dut) -> None:
     assert data == test_data
 
 
-def test_instruction_memory() -> None:
+def test_instr_mem() -> None:
     run_simulation(
         SimulationSuite(
-            name="instruction_memory",
-            top="instruction_memory",
-            test_module="tb.test_instruction_memory",
-            sources=("rtl/instruction_memory.sv",),
+            name="instr_mem",
+            top="instr_mem",
+            test_module="tb.test_instr_mem",
+            sources=("rtl/instr_mem.sv",),
         )
     )

@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 `default_nettype none
 
-module instruction_memory #(
+module instr_mem #(
     parameter int INST_WIDTH = rv32_pkg::INST_WIDTH,
     parameter int MEM_DEPTH  = rv32_pkg::MEM_DEPTH
 ) (
