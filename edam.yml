@@ -8,11 +8,11 @@ files:
   file_type: systemVerilogSource
 - name: rtl/branch_unit.sv
   file_type: systemVerilogSource
-- name: rtl/data_memory.sv
+- name: rtl/data_mem.sv
   file_type: systemVerilogSource
 - name: rtl/imm_gen.sv
   file_type: systemVerilogSource
-- name: rtl/instruction_memory.sv
+- name: rtl/instr_mem.sv
   file_type: systemVerilogSource
 - name: rtl/reg_file.sv
   file_type: systemVerilogSource
