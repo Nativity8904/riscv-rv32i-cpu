@@ -3,7 +3,7 @@
 
 module pc #(
     parameter int PC_WIDTH = rv32_pkg::PC_WIDTH
-)(
+) (
     input logic i_clk,
     input logic i_rst,
     input logic [PC_WIDTH - 1:0] i_pc_next,
