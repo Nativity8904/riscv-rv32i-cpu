@@ -14,6 +14,8 @@ files:
   file_type: systemVerilogSource
 - name: rtl/instr_mem.sv
   file_type: systemVerilogSource
+- name: rtl/pc.sv
+  file_type: systemVerilogSource
 - name: rtl/reg_file.sv
   file_type: systemVerilogSource
 - name: rtl/top.sv
